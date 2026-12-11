@@ -7,7 +7,8 @@
 ```bash
 npm install
 npm run dev       # 개발 서버
-npm run build     # 타입 검사 + dist/ 빌드
+npm run build     # 타입 검사 + dist/ 빌드 (웹)
+npm run build:ios # iOS 앱용 빌드 (아래 ‘iOS 앱’)
 npm run preview   # 빌드 결과 미리보기
 ```
 
@@ -16,6 +17,22 @@ Node 20.11 이상에서 동작해요. 빌드 결과(`dist/`)는 정적 파일이
 ## 앱으로 설치 (PWA)
 
 홈 화면에 추가하면 주소창 없이 앱처럼 열려요(`vite-plugin-pwa`, 설정은 `vite.config.ts`). 화면과 코드는 미리 저장해 두고, 녹음(19MB)은 브라우저에서는 처음 재생할 때 저장하고, 앱으로 설치하면 뒤에서 전부 받아 둬서 모든 장면이 오프라인에서도 소리가 나요(데이터 절약 모드에서는 받지 않아요). 새 버전은 뒤에서 받아 두었다가, 홈 화면에 있거나 아직 소리를 켜기 전이면 바로 새로고침해서 보여 주고, 멍 때리는 중이면 홈으로 돌아올 때 적용해요(`src/lib/update.ts`). 서비스 워커는 빌드 결과에서만 동작하니 `npm run build && npm run preview`로 확인해요.
+
+## iOS 앱
+
+같은 코드를 [Capacitor](https://capacitorjs.com)로 감싼 앱이에요(번들 ID `app.mongtime.ios`, 아이폰 · 아이패드, iOS 16 이상). 일곱 멍이 모두 무료이고 광고가 없어요.
+
+```bash
+npm run build:ios   # 타입 검사 + dist-ios/ 빌드 + ios/ 프로젝트에 복사
+npm run open:ios    # Xcode로 열기 (실행 · 아카이브는 Xcode에서)
+```
+
+Capacitor CLI는 Node 24 이상이 필요해요. `xcode-select`가 Command Line Tools를 가리키면 명령 앞에 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`를 붙여요.
+
+- **빌드가 따로예요**: `vite build --mode ios`는 `dist-ios/`에 서비스 워커 없이 빌드해요. 화면 · 글꼴 · 녹음이 전부 앱 안에 들어 있어서 처음부터 오프라인으로 돌아요. 웹용 `dist/`는 그대로예요(`vite.config.ts`).
+- **앱에서만 하는 일**은 `src/lib/native.ts`에 모여 있어요. 장면이 떠 있는 동안 화면이 꺼지지 않게 하고(`KeepAwakePlugin`, `ios/App/App/CapacitorView.swift`), 장작 넣기 · 모래시계 뒤집기 · 불꽃 올리기 같은 주 동작에 가벼운 진동을 줘요(`@capacitor/haptics`). 웹 번들에는 이 코드가 들어가지 않아요.
+- **아이콘과 실행 화면**은 `.doan/assets/icons/app-b.svg`에서 뽑았어요(`ios/App/App/Assets.xcassets`).
+- `ios/App/App/public`과 `capacitor.config.json`은 `build:ios`가 매번 다시 만드니 고치지 않아요.
 
 ## 주소
 
@@ -47,7 +64,7 @@ src/
     assets.ts          녹음 불러오기, 소리 안에서 ‘탁’·충돌 지점 찾기
     loop.ts            녹음 하나로 끝없이 이어지는 배경 소리 (무작위 구간 + 크로스페이드)
     sounds/            장면별 소리 (녹음 위에 짧은 순간만 합성음)
-  lib/                 설정 저장(localStorage), 슬립 타이머, 화면 꺼짐 방지, 전체화면, 새 버전 적용
+  lib/                 설정 저장(localStorage), 슬립 타이머, 화면 꺼짐 방지, 전체화면, 새 버전 적용, iOS 앱 전용 기능(native.ts)
   styles/              tokens.css(디자인 토큰), app.css
 ```
 

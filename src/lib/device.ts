@@ -1,5 +1,7 @@
 /* Screen wake lock and fullscreen — both optional; quietly do nothing where unsupported. */
 
+import { NATIVE, nativeKeepAwake } from './native';
+
 let sentinel: WakeLockSentinel | null = null;
 let wanted = false;
 
@@ -21,6 +23,7 @@ document.addEventListener('visibilitychange', () => {
 
 /** Keep the screen on while a scene is showing. */
 export function keepAwake(on: boolean) {
+  if (NATIVE) return nativeKeepAwake(on);
   wanted = on;
   if (on) void acquire();
   else if (sentinel) {

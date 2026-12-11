@@ -2,17 +2,26 @@
   "name": "mong",
   "private": true,
   "version": "0.1.0",
-  "description": "불멍 · 비멍 · 물멍 — 화면을 보며 멍때리는 사이트",
+  "description": "불멍 · 비멍 · 물멍 — 화면을 보며 멍때리는 곳 (웹 · iOS 앱)",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:ios": "tsc --noEmit && vite build --mode ios && cap sync ios",
+    "open:ios": "cap open ios",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
     "typescript": "~5.9.3",
     "vite": "^6.4.6",
     "vite-plugin-pwa": "^2.0.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.1.1",
+    "pretendard": "^1.3.9"
   }
 }

@@ -1,6 +1,7 @@
 import { audio, layersOf } from '../audio/engine';
 import { icon } from '../icons';
 import { canFullscreen, isFullscreen, keepAwake, toggleFullscreen } from '../lib/device';
+import { tap } from '../lib/native';
 import { firstTime, save, setMix, settings } from '../lib/settings';
 import { formatClock, timer } from '../lib/timer';
 import { Aquarium } from '../scenes/aquarium';
@@ -1277,9 +1278,13 @@ export class SceneView implements View {
     switch (t.dataset.act) {
       case 'add-log':
         if (this.longPressed) this.longPressed = false;
-        else this.primary();
+        else {
+          tap();
+          this.primary();
+        }
         break;
       case 'feed':
+        tap();
         this.primary();
         break;
       case 'drizzle':
@@ -1295,6 +1300,7 @@ export class SceneView implements View {
         if (t.tagName === 'BUTTON') this.setGuide(!this.star?.guideOn);
         break;
       case 'meteor':
+        tap();
         this.primary();
         break;
       case 'season':
@@ -1305,6 +1311,7 @@ export class SceneView implements View {
         break;
       case 'add-wood': {
         const kind = t.dataset.wood as WoodKind;
+        tap();
         save({ wood: kind });
         this.refreshWood();
         this.addLog(kind);
@@ -1320,6 +1327,7 @@ export class SceneView implements View {
         this.setSandMode(t.dataset.value as SandMode);
         break;
       case 'sand-flip':
+        tap();
         this.flipSand();
         break;
       case 'palette':
@@ -1329,6 +1337,7 @@ export class SceneView implements View {
         this.setSnowFall(Number(t.dataset.value));
         break;
       case 'snow-fresh':
+        tap();
         this.freshSnow();
         break;
       case 'snow-sky':
@@ -1338,6 +1347,7 @@ export class SceneView implements View {
         this.setShow(Number(t.dataset.value));
         break;
       case 'firework':
+        tap();
         this.primary(e.detail === 0); // detail 0: Enter or Space on the focused button
         break;
       case 'rain-cycle':

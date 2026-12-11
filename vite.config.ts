@@ -8,10 +8,16 @@ const soundFiles = readdirSync('public/sounds', { recursive: true, encoding: 'ut
   .map((f) => `sounds/${f.replaceAll('\\', '/')}`)
   .sort();
 
-export default defineConfig({
+/**
+ * `vite build` makes the website (dist/, with the service worker). `vite build --mode ios` makes the bundle the
+ * iOS app carries (dist-ios/, see capacitor.config.ts): everything is already on the phone, so no service worker.
+ */
+export default defineConfig(({ mode }) => ({
   define: { __SOUND_FILES__: JSON.stringify(soundFiles) },
+  build: { outDir: mode === 'ios' ? 'dist-ios' : 'dist' },
   plugins: [
     VitePWA({
+      disable: mode === 'ios',
       // A new version installs in the background and takes over as soon as it is ready. The open page then
       // reloads itself to show it, but never in the middle of 멍 (src/lib/update.ts).
       registerType: 'autoUpdate',
@@ -48,17 +54,17 @@ export default defineConfig({
             },
           },
           {
-            // Pretendard stylesheet + font subsets
-            urlPattern: ({ url }) => url.origin === 'https://cdn.jsdelivr.net',
-            handler: 'StaleWhileRevalidate',
+            // Pretendard font subsets (92 files, hashed names): each is kept the first time a page needs it
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.endsWith('.woff2'),
+            handler: 'CacheFirst',
             options: {
               cacheName: 'mong-fonts',
               expiration: { maxEntries: 120 },
-              cacheableResponse: { statuses: [0, 200] },
+              cacheableResponse: { statuses: [200] },
             },
           },
         ],
       },
     }),
   ],
-});
+}));
