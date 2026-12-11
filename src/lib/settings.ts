@@ -3,7 +3,7 @@ import { seasonNow, type Season } from '../scenes/pond';
 import { DEFAULT_PALETTE, isSandMode, isSandPalette, type SandMode, type SandPalette } from '../scenes/sand';
 import type { StarPhase } from '../scenes/star';
 import type { SnowSky } from '../scenes/tree';
-import type { GroupId, SceneId, SnowId, SubwayId, WaterId } from '../scenes/registry';
+import type { SceneId, SnowId, SubwayId, WaterId } from '../scenes/registry';
 
 export interface Settings {
   volume: number;
@@ -42,8 +42,6 @@ export interface Settings {
   subwayShow: number;
   /** Last chosen timer in minutes, 0 = no timer. */
   timer: number;
-  /** Toss mini app: the day (local, 2026-11-17) each 멍 was opened with an ad. Open until that day ends. */
-  unlocked: Partial<Record<GroupId, string>>;
   /** One-time hints already shown. */
   hints: string[];
 }
@@ -78,7 +76,6 @@ const DEFAULTS: Settings = {
   subway: 'seat',
   subwayShow: 0.6,
   timer: 0,
-  unlocked: {},
   hints: [],
 };
 
@@ -96,7 +93,6 @@ export function settings(): Settings {
     ...DEFAULTS,
     ...stored,
     mix: { ...(stored.mix ?? {}) },
-    unlocked: { ...(stored.unlocked ?? {}) },
     hints: [...(stored.hints ?? [])],
   };
   migrateSand(cache);

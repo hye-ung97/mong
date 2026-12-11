@@ -1,12 +1,11 @@
 import { audio } from '../audio/engine';
 import { icon, type IconName } from '../icons';
-import { isLocked } from '../lib/ads';
 import { settings } from '../lib/settings';
 import { SceneHost } from '../scenes/host';
 import { createScene, groupRoute, type GroupId, type SceneId } from '../scenes/registry';
 import { EQ, wordmark, type View } from './view';
 
-export interface Card {
+interface Card {
   group: GroupId; scene: SceneId; title: string; sub: string; tag: string; tagIcon: IconName;
   /** a card twice as wide (the last row) */
   wide?: boolean;
@@ -14,7 +13,7 @@ export interface Card {
   newUntil?: string;
 }
 
-export const CARDS: readonly Card[] = [
+const CARDS: readonly Card[] = [
   { group: 'fire', scene: 'fire', title: '불멍', sub: '타닥타닥, 장작 타는 소리', tag: '장작 넣기', tagIcon: 'log' },
   { group: 'rain', scene: 'rain', title: '비멍', sub: '창가에 앉아 듣는 빗소리', tag: '비 세기 조절', tagIcon: 'rain' },
   { group: 'water', scene: 'aquarium', title: '물멍', sub: '어항 · 바다 · 연못', tag: '먹이 주기 · 물결', tagIcon: 'fish' },
@@ -47,15 +46,11 @@ export class HomeView implements View {
       </header>
       <nav class="cards" aria-label="장면 고르기">
         ${CARDS.map((c, i) => {
-          // Toss mini app: a 멍 that opens after an ad says so where its tag usually is
-          const locked = isLocked(c.group);
           const fresh = c.newUntil && !s.hints.includes(c.newUntil) ? '<span class="new-dot">NEW</span>' : '';
           return `
-          <a class="card theme-${c.group}${c.wide ? ' wide' : ''}${locked ? ' locked' : ''}" href="${groupRoute(c.group)}" data-scene="${c.scene}" data-key="${i + 1}">
+          <a class="card theme-${c.group}${c.wide ? ' wide' : ''}" href="${groupRoute(c.group)}" data-scene="${c.scene}" data-key="${i + 1}">
             <canvas class="scene" aria-hidden="true"></canvas>
-            ${locked
-              ? `<span class="card-tag glass tag-default lock">${icon('lock', 'sm')}광고 보고 열기</span>`
-              : `<span class="card-tag glass tag-default">${icon(c.tagIcon, 'sm')}${c.tag}</span>`}
+            <span class="card-tag glass tag-default">${icon(c.tagIcon, 'sm')}${c.tag}</span>
             <span class="card-tag glass tag-preview">${EQ}소리 미리 듣는 중</span>
             <span class="card-info">
               <span><span class="card-title">${c.title}${fresh}</span><span class="card-sub">${c.sub}</span></span>
