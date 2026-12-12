@@ -14,6 +14,10 @@ npm run preview   # 빌드 결과 미리보기
 
 Node 20.11 이상에서 동작해요. 빌드 결과(`dist/`)는 정적 파일이라 어디에나 올릴 수 있어요. 주소는 해시(`#/fire`)를 써서 서버에 별도 라우팅 설정이 필요 없어요.
 
+## 웹사이트
+
+`main`에 올리면 GitHub Actions(`.github/workflows/pages.yml`)가 `npm run build:pages`(주소가 `/mong/`로 시작하는 빌드)를 돌려 GitHub Pages에 올려요: <https://hye-ung97.github.io/mong/>. App Store 등록 정보가 가리키는 [개인정보 처리방침](https://hye-ung97.github.io/mong/privacy.html)과 [지원](https://hye-ung97.github.io/mong/support.html) 페이지도 여기에 있어요(`public/privacy.html`, `public/support.html`, 한국어 · 영어).
+
 ## 앱으로 설치 (PWA)
 
 홈 화면에 추가하면 주소창 없이 앱처럼 열려요(`vite-plugin-pwa`, 설정은 `vite.config.ts`). 화면과 코드는 미리 저장해 두고, 녹음(19MB)은 브라우저에서는 처음 재생할 때 저장하고, 앱으로 설치하면 뒤에서 전부 받아 둬서 모든 장면이 오프라인에서도 소리가 나요(데이터 절약 모드에서는 받지 않아요). 새 버전은 뒤에서 받아 두었다가, 홈 화면에 있거나 아직 소리를 켜기 전이면 바로 새로고침해서 보여 주고, 멍 때리는 중이면 홈으로 돌아올 때 적용해요(`src/lib/update.ts`). 서비스 워커는 빌드 결과에서만 동작하니 `npm run build && npm run preview`로 확인해요.
