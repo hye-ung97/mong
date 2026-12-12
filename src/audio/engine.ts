@@ -1,3 +1,4 @@
+import { NATIVE } from '../lib/native';
 import { settings } from '../lib/settings';
 import type { SceneEventData } from '../scenes/base';
 import type { SceneId } from '../scenes/registry';
@@ -57,6 +58,21 @@ class AudioEngine {
   private tickTimer = 0;
   private offset = 0;
   private readonly listeners = new Set<() => void>();
+  /** Stopped on purpose (the sleep timer ran out): coming back to the app must not start the sound again. */
+  private held = false;
+
+  constructor() {
+    // The iOS app is only heard while it is on screen. Left alone, iOS lets the sound run on for a while after
+    // the app is left, then cuts it off in a way that leaves the context "running" but silent until a restart.
+    if (NATIVE) document.addEventListener('visibilitychange', () => this.followScreen());
+  }
+
+  private followScreen() {
+    const ctx = this.ctx;
+    if (!ctx || ctx.state === 'closed') return;
+    if (document.hidden) void ctx.suspend();
+    else if (!this.held) void ctx.resume();
+  }
 
   get ready() {
     return this.ctx?.state === 'running';
@@ -225,11 +241,13 @@ class AudioEngine {
   }
 
   suspend() {
+    this.held = true;
     void this.ctx?.suspend();
   }
 
   resume() {
-    if (this.ctx && this.ctx.state === 'suspended') void this.ctx.resume();
+    this.held = false;
+    if (this.ctx && this.ctx.state === 'suspended' && !(NATIVE && document.hidden)) void this.ctx.resume();
   }
 }
 
