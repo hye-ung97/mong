@@ -7,7 +7,7 @@ import { formatClock, timer } from '../lib/timer';
 import { Aquarium } from '../scenes/aquarium';
 import type { Scene } from '../scenes/base';
 import { Fire, type WoodKind } from '../scenes/fire';
-import { SceneHost } from '../scenes/host';
+import { SceneHost, setCalm } from '../scenes/host';
 import { Pond, SEASONS } from '../scenes/pond';
 import { Rain } from '../scenes/rain';
 import {
@@ -753,6 +753,7 @@ export class SceneView implements View {
   private setIdle(on: boolean) {
     this.idle = on;
     this.el.classList.toggle('is-idle', on);
+    setCalm(on);
   }
 
   private readonly onPointerDownCapture = (e: PointerEvent) => {
@@ -1654,6 +1655,7 @@ export class SceneView implements View {
     window.clearTimeout(this.nameTimer);
     for (const fn of this.cleanups) fn();
     this.host.destroy();
+    setCalm(false);
     if (this.el.classList.contains('is-asleep')) audio.resume();
   }
 }

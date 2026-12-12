@@ -1,7 +1,19 @@
+import { NATIVE } from '../lib/native';
 import type { Scene } from './base';
 
 /** Frames per second per variant: the full scene runs smoothly, previews stay light. */
 const FPS = { full: 60, card: 30 } as const;
+/**
+ * The iOS app draws a full scene half as often while nobody is touching it. On an iPhone it is the drawing, not
+ * the script, that warms the phone: measured on an iPhone 17 Pro, WebKit's GPU process used 71% of a core for
+ * 지하철멍 at 60 frames a second and 41% at 30. A touch brings 60 back at once (scene-view.ts, setIdle).
+ */
+const CALM_FPS = 30;
+let calm = false;
+
+export function setCalm(on: boolean) {
+  calm = NATIVE && on;
+}
 const WARMUP_STEPS = 75; // ~2.5s, so a scene never starts empty
 
 const hosts = new Set<SceneHost>();
@@ -61,7 +73,7 @@ export class SceneHost {
   frame(dt: number) {
     if (this.paused || !this.visible || !this.scene.warmed || document.hidden) return;
     this.acc += dt;
-    const min = 1 / FPS[this.scene.variant];
+    const min = 1 / (calm && this.scene.variant === 'full' ? CALM_FPS : FPS[this.scene.variant]);
     if (this.acc < min * 0.9) return;
     const step = Math.min(this.acc, 0.1);
     this.acc = 0;

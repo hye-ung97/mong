@@ -31,6 +31,10 @@ Capacitor CLI는 Node 24 이상이 필요해요. `xcode-select`가 Command Line 
 
 - **빌드가 따로예요**: `vite build --mode ios`는 `dist-ios/`에 서비스 워커 없이 빌드해요. 화면 · 글꼴 · 녹음이 전부 앱 안에 들어 있어서 처음부터 오프라인으로 돌아요. 웹용 `dist/`는 그대로예요(`vite.config.ts`).
 - **앱에서만 하는 일**은 `src/lib/native.ts`에 모여 있어요. 장면이 떠 있는 동안 화면이 꺼지지 않게 하고(`KeepAwakePlugin`, `ios/App/App/CapacitorView.swift`), 장작 넣기 · 모래시계 뒤집기 · 불꽃 올리기 같은 주 동작에 가벼운 진동을 줘요(`@capacitor/haptics`). 웹 번들에는 이 코드가 들어가지 않아요.
+- **앱이 화면에 있을 때만 소리가 나요.** 홈으로 나가거나 폰을 잠그면 소리를 멈추고, 돌아오면 다시 이어요(`src/audio/engine.ts`, `followScreen`). 그냥 두면 iOS가 얼마 뒤 소리를 끊으면서 돌아왔을 때 무음으로 남아요. 슬립 타이머로 꺼진 소리는 돌아와도 켜지지 않아요.
+- **손을 떼면 덜 그려요.** 메뉴가 사라진 뒤(4초)에는 장면을 초당 30번만 그리고, 화면을 누르면 바로 60번으로 돌아와요(`src/scenes/host.ts`, `setCalm`). 아이폰에서는 그리는 일이 발열의 대부분이라서예요(iPhone 17 Pro에서 지하철멍의 WebKit GPU 프로세스가 코어의 71% → 41%).
+- **앱 이름**은 한국어 기기에서 ‘멍타임’, 그 밖에서는 ‘mong time’이에요(`ios/App/App/ko.lproj` · `en.lproj`의 `InfoPlist.strings`).
+- **녹음은 구간 요청으로 받아요.** 앱의 웹뷰는 소리 파일을 그냥 요청하면 HTTP 상태 없이 답해서 `fetch`가 실패로 봐요(`src/audio/assets.ts`).
 - **아이콘과 실행 화면**은 `.doan/assets/icons/app-b.svg`에서 뽑았어요(`ios/App/App/Assets.xcassets`).
 - `ios/App/App/public`과 `capacitor.config.json`은 `build:ios`가 매번 다시 만드니 고치지 않아요.
 
