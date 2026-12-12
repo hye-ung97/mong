@@ -1,12 +1,20 @@
 /* Loading recorded sounds and finding the useful moments inside them. */
 
+import { NATIVE } from '../lib/native';
+
+/**
+ * The iOS app's web view answers a plain request for a sound file with no HTTP status at all (status 0, so `ok`
+ * is false) although every byte arrives. Asking for a byte range gets a proper 206, so the app asks for "all of it".
+ */
+const REQUEST: RequestInit | undefined = NATIVE ? { headers: { Range: 'bytes=0-' } } : undefined;
+
 const cache = new Map<string, Promise<AudioBuffer>>();
 
 /** Fetch + decode once per URL (shared by every scene sound and preview). */
 export function loadBuffer(ctx: BaseAudioContext, url: string): Promise<AudioBuffer> {
   let p = cache.get(url);
   if (!p) {
-    p = fetch(url)
+    p = fetch(url, REQUEST)
       .then((r) => {
         if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
         return r.arrayBuffer();
