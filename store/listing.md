@@ -87,7 +87,43 @@ Better with earphones.
 ## 심사 메모 (App Review notes)
 
 ```
-mong time needs no account or sign-in. Every scene, sound and font is bundled in the app, so it works fully offline and makes no network requests.
-From the home screen, tap any of the seven cards to open a scene. Tap the scene to bring up the menu; the scenes respond to touch (add a log to the fire, wipe the rainy window, feed the fish, flip the hourglass, launch fireworks). Sound plays only while the app is on screen. The menus are in Korean.
-The app is a native wrapper (Capacitor) around our own canvas and Web Audio code; it does not load a website.
+Hello App Review Team,
+
+Here is the requested information for mong time (멍타임), version 1.0 (build 1).
+
+1. Physical-device screen recording
+Video: mong-time-review-1.0-build1-final.mp4
+Device tested and used for recording: Physical iPhone
+Operating system: iOS 27.2.1
+The video combines two separate physical-device recordings: app launch from the iPhone Home Screen, followed by the main scenes, touch interactions, sound controls, and timer setup. There is no account registration, login, account deletion, user-generated content, or paid-content flow, because the app has none of these features.
+
+2. Purpose and target audience
+mong time is a free audiovisual relaxation app for people who want a quiet break while studying, working, or resting. It offers seven interactive scene categories: campfire, rain, water (aquarium, sea, pond), hourglass, stars, snow, and subway. Users can watch calm animations, interact with each scene, customize ambient sound layers, and set a timer. All content is available offline, without ads or an account.
+
+3. Setup and access to main features
+No credentials, sample files, permissions, special hardware, or network connection are required. Launch the app and tap a home-screen card. If controls have faded away, tap the scene to reveal them.
+- Fire (불멍): tap the log button to add a log.
+- Rain (비멍): drag across the glass to wipe the mist; adjust rain intensity with the scene controls.
+- Water (물멍): switch between aquarium, sea, and pond. Tap the aquarium water surface to feed the fish, or the pond to create ripples.
+- Sand (모래멍): flip the hourglass and select 15 minutes, 30 minutes, or endless mode.
+- Stars (별멍): tap bright stars to view constellations and change the time of night.
+- Snow (눈멍): tap the tree to shake snow off, or switch to the underfoot scene and tap/drag to make footprints.
+- Subway (지하철멍): change seats and tap the window or fireworks button to launch fireworks.
+In scenes such as Fire, tap the sliders/settings icon (설정) to choose a timer (타이머) and adjust sound layers (소리 섞기). The speaker icon mutes/unmutes audio. Sand has its own hourglass controls. Audio plays while the app is in the foreground and pauses when backgrounded or locked.
+
+4. External services, tools, and platforms
+The iOS app bundles its code, animations, recordings, and fonts locally. It uses Capacitor/WKWebView, Canvas 2D and Web Audio, the Capacitor Haptics plugin, and a local keep-awake plugin. Core features do not use remote APIs, servers, authentication providers, payment processors, AI services, advertising, or analytics. Settings are stored only on the device. Freesound is the source of bundled recordings, not a runtime service. GitHub Pages hosts the separate public support and privacy pages.
+
+5. Regional differences
+Features and content are the same in every region where the app is distributed; there are no country-based feature restrictions. In-app menus are in Korean. The app display name is localized to Korean/English. Some default seasonal and sky settings follow the device date/time and can be changed within the app.
+
+6. Regulated services and third-party material
+The app provides general relaxation and does not offer medical diagnosis, treatment, financial, gambling, or other regulated services. Bundled third-party sound recordings are licensed under CC0 1.0; source and author details are listed at:
+https://hye-ung97.github.io/mong/sounds/CREDITS.md
+The Pretendard font is licensed under the SIL Open Font License 1.1.
+
+7. In-App Purchase
+None. The app and all scenes and features are free. There are no subscriptions, paid unlocks, purchases, or advertisements.
+
+Thank you for reviewing our submission.
 ```
